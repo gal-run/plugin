@@ -1,0 +1,5 @@
+{
+  "name": "gal",
+  "version": "0.5.0",
+  "description": "Shows which of your instructions, skills and settings arrive at which coding agent, and turns a line such as \"never read .env\" into a rule that holds."
+}
