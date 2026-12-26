@@ -1,6 +1,6 @@
 ---
 name: agent-instructions-and-rules
-description: Finds out why a coding agent doesn't follow what a project wrote down for it, and makes rules hold. Use it when somebody asks why Claude Code, Codex, Gemini CLI or OpenCode ignores AGENTS.md, CLAUDE.md, a rule, a skill or a setting; how to keep agents from reading a file such as .env or from running a command such as git push; how to use the same instructions in several agents; or where the time and the tokens of their agents went.
+description: Finds out why a coding agent doesn't follow what a project wrote down for it, and makes rules hold. Use it when somebody asks why Claude Code, Codex, Gemini CLI, Antigravity CLI or OpenCode ignores AGENTS.md, CLAUDE.md, a rule, a skill or a setting; how to keep agents from reading a file such as .env or from running a command such as git push; how to use the same instructions in several agents; or where the time and the tokens of their agents went.
 license: Apache-2.0
 ---
 
@@ -28,13 +28,23 @@ Two lines can also ask for opposite things. `gal suggest --conflicts` names such
 
 ## Make a rule hold
 
-1. `gal suggest --usual` shows ready rules that fit the project, without a model. `gal suggest` reads the lines that the person wrote, and asks their own agent, so it uses a little of their plan. Ask before you run the second one.
+1. `gal suggest --usual` shows ready rules that fit the project, without a model. First come the things that the person refused themselves in their agents' last sessions. `gal suggest` reads the lines that the person wrote, and asks their own agent, so it uses a little of their plan. Ask before you run the second one.
 2. Show the rules, and let the person choose. Then `gal suggest --usual --take 1,3 --owner NAME` puts these into `.agents/rules.gal`. NAME is the person who decides.
 3. `gal try --past` shows what the rules would have stopped in the last 7 days. If that was good work, change the rule first.
 4. `gal apply --dry-run` shows what would change in the project's files, and `gal apply` does it.
 5. `gal try` breaks each rule on purpose, in a copy, and shows which ones hold.
 
+A check of the project's own program, such as its tests at the end of the work, needs two cases to be tried: one that it has to refuse, and one that it has to let through. `gal try` says where they go, and `gal try --programs` runs the program on them, so ask before you run it.
+
 What a rule can say: https://github.com/gal-run/gal/blob/main/products/gal/docs/format.md
+
+## A line at its moment
+
+A line that matters only sometimes can come only then, and the instruction file stays short: `after = { effect = "read", target = "billing/*" }` once a file there is read, or `just = { effect = "prompt", result = "(?i)release" }` with a request about releases.
+
+## Numbers that stay right
+
+When you write a number that a calculation made into a report or a paper, name its source right after it, in an HTML comment that says `from`, then the file and the field, as in `from results/time.json#/hours`. `gal numbers` says which numbers differ from their sources. Where none is marked yet, it shows the comment to write.
 
 ## Where did the time go?
 
